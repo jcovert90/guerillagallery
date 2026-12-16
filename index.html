@@ -1,531 +1,333 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Guerrilla Gallery — Art Unleashed</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Archivo:wght@300;400;500&display=swap" rel="stylesheet"/>
-  <style>
-    :root {
-      --bg:        #0f0e0d;
-      --bg2:       #171613;
-      --accent:    #f0865a;
-      --accent2:   #e8603a;
-      --white:     #f5f0eb;
-      --muted:     #7a7168;
-      --border:    rgba(240,134,90,0.18);
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--white);
-      font-family: 'Archivo', sans-serif;
-      font-weight: 300;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    /* ── Noise overlay ── */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-      opacity: 0.03;
-      pointer-events: none;
-      z-index: 999;
-    }
-
-    /* ── NAV ── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1.5rem 3rem;
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.4s, background 0.4s;
-    }
-    nav.scrolled {
-      background: rgba(15,14,13,0.92);
-      backdrop-filter: blur(12px);
-      border-color: var(--border);
-    }
-    .nav-logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.1rem;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      text-transform: uppercase;
-    }
-    .nav-tag {
-      font-size: 0.7rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    /* ── HERO ── */
-    .hero {
-      min-height: 100vh;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      position: relative;
-      overflow: hidden;
-    }
-
-    /* Left column */
-    .hero-left {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 8rem 4rem 6rem 3rem;
-      position: relative;
-      z-index: 2;
-    }
-
-    .eyebrow {
-      font-size: 0.68rem;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 2rem;
-      opacity: 0;
-      animation: fadeUp 0.8s 0.2s forwards;
-    }
-    .eyebrow span {
-      display: inline-block;
-      width: 2rem;
-      height: 1px;
-      background: var(--accent);
-      vertical-align: middle;
-      margin-right: 0.75rem;
-    }
-
-    h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.8rem, 5vw, 4.2rem);
-      font-weight: 900;
-      line-height: 1.08;
-      letter-spacing: -0.01em;
-      margin-bottom: 2rem;
-      opacity: 0;
-      animation: fadeUp 0.8s 0.4s forwards;
-    }
-    h1 em {
-      font-style: italic;
-      color: var(--accent);
-    }
-
-    .hero-desc {
-      font-size: 1rem;
-      line-height: 1.8;
-      color: rgba(245,240,235,0.7);
-      max-width: 38ch;
-      margin-bottom: 3rem;
-      opacity: 0;
-      animation: fadeUp 0.8s 0.6s forwards;
-    }
-
-    /* Waitlist form */
-    .waitlist {
-      opacity: 0;
-      animation: fadeUp 0.8s 0.8s forwards;
-    }
-    .waitlist-label {
-      font-size: 0.68rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 0.75rem;
-    }
-    .waitlist-row {
-      display: flex;
-      gap: 0;
-      max-width: 420px;
-    }
-    .waitlist-row input {
-      flex: 1;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid var(--border);
-      border-right: none;
-      color: var(--white);
-      padding: 0.85rem 1.2rem;
-      font-family: 'Archivo', sans-serif;
-      font-size: 0.9rem;
-      outline: none;
-      transition: border-color 0.3s, background 0.3s;
-      border-radius: 2px 0 0 2px;
-    }
-    .waitlist-row input::placeholder { color: var(--muted); }
-    .waitlist-row input:focus {
-      border-color: var(--accent);
-      background: rgba(240,134,90,0.05);
-    }
-    .waitlist-row button {
-      background: var(--accent);
-      color: var(--bg);
-      border: none;
-      padding: 0.85rem 1.5rem;
-      font-family: 'Archivo', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: background 0.2s;
-      border-radius: 0 2px 2px 0;
-      white-space: nowrap;
-    }
-    .waitlist-row button:hover { background: var(--accent2); }
-
-    .waitlist-sub {
-      font-size: 0.72rem;
-      color: var(--muted);
-      margin-top: 0.75rem;
-    }
-
-    /* App store badges placeholder */
-    .badges {
-      display: flex;
-      gap: 1rem;
-      margin-top: 2.5rem;
-      opacity: 0;
-      animation: fadeUp 0.8s 1s forwards;
-    }
-    .badge {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 0.55rem 1rem;
-      font-size: 0.72rem;
-      color: var(--muted);
-      letter-spacing: 0.05em;
-      transition: border-color 0.3s, color 0.3s;
-    }
-    .badge svg { opacity: 0.4; transition: opacity 0.3s; }
-    .badge:hover { border-color: var(--accent); color: var(--white); }
-    .badge:hover svg { opacity: 1; }
-    .badge-coming { font-size: 0.6rem; display: block; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); }
-
-    /* Right column — visual */
-    .hero-right {
-      position: relative;
-      overflow: hidden;
-    }
-
-    .art-canvas {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .art-canvas svg {
-      width: 100%;
-      height: 100%;
-      opacity: 0;
-      animation: fadeIn 1.2s 0.3s forwards;
-    }
-
-    .hero-right::before {
-      content: '';
-      position: absolute;
-      left: 0; top: 15%; bottom: 15%;
-      width: 1px;
-      background: linear-gradient(to bottom, transparent, var(--border), transparent);
-      z-index: 3;
-    }
-
-    .scroll-hint {
-      position: absolute;
-      bottom: 2.5rem;
-      left: 3rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      font-size: 0.65rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--muted);
-      opacity: 0;
-      animation: fadeIn 1s 1.5s forwards;
-    }
-    .scroll-line {
-      width: 2rem;
-      height: 1px;
-      background: var(--muted);
-      position: relative;
-      overflow: hidden;
-    }
-    .scroll-line::after {
-      content: '';
-      position: absolute;
-      left: -100%;
-      top: 0;
-      width: 100%;
-      height: 100%;
-      background: var(--accent);
-      animation: scrollSlide 2s 2s infinite;
-    }
-
-    /* ── FOOTER ── */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 1.5rem 3rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-    footer a {
-      color: var(--muted);
-      text-decoration: none;
-      letter-spacing: 0.05em;
-      transition: color 0.2s;
-    }
-    footer a:hover { color: var(--accent); }
-    .footer-links { display: flex; gap: 2rem; }
-
-    /* ── ANIMATIONS ── */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to   { opacity: 1; }
-    }
-    @keyframes scrollSlide {
-      0%   { left: -100%; }
-      50%  { left: 0; }
-      100% { left: 100%; }
-    }
-    @keyframes float {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      33%       { transform: translateY(-8px) rotate(1deg); }
-      66%       { transform: translateY(4px) rotate(-0.5deg); }
-    }
-    @keyframes rotateSlow {
-      from { transform: rotate(0deg); }
-      to   { transform: rotate(360deg); }
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 0.4; }
-      50%       { opacity: 0.9; }
-    }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 768px) {
-      .hero { grid-template-columns: 1fr; min-height: auto; }
-      .hero-left { padding: 7rem 1.5rem 3rem; }
-      .hero-right { height: 50vw; min-height: 260px; }
-      .hero-right::before { display: none; }
-      nav { padding: 1.2rem 1.5rem; }
-      footer { flex-direction: column; gap: 1rem; text-align: center; }
-      .footer-links { justify-content: center; }
-      .scroll-hint { display: none; }
-      .waitlist-row { flex-direction: column; }
-      .waitlist-row input { border-right: 1px solid var(--border); border-bottom: none; border-radius: 2px 2px 0 0; }
-      .waitlist-row button { border-radius: 0 0 2px 2px; }
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guerrilla Gallery — The Streets Are the Gallery</title>
+  <meta name="description" content="Discover, hunt, collect, and support real-world independent street art on a live interactive map. Climb the ranks from Insurgent to Icon." />
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-
-  <nav id="nav">
-    <div class="nav-logo">Guerrilla Gallery</div>
-    <div class="nav-tag">Coming Soon</div>
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="/" class="brand-lockup">
+        <img src="/logo.png" alt="Guerrilla Gallery hand-inked gorilla logo" class="brand-mark" />
+        <div>
+          <span class="brand-title">Guerrilla Gallery</span>
+          <span class="brand-sub">Real-World Art Unfiltered</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#map-pins">Map Pins</a></li>
+        <li><a href="#ranks">Rank Ladder</a></li>
+        <li><a href="#safety">Safety &amp; Legal</a></li>
+        <li><a href="/support.html">Support</a></li>
+      </ul>
+      <a href="#download" class="btn btn-primary btn-sm">Get the App</a>
+    </div>
   </nav>
 
-  <section class="hero">
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Edition 01 · Worldwide Street Art Network</div>
+        <h1>The Streets Are <em>the Gallery.</em></h1>
+        <p class="lead">
+          No white walls. No gatekeepers. Artists hide real physical art in safe public places, drop exact GPS clues, and let hunters track pieces down with our 16-bit gorilla guide — then scan, collect, message the artist, or order prints direct.
+        </p>
 
-    <div class="hero-left">
-      <div class="eyebrow"><span></span>Art. Discovered. Everywhere.</div>
+        <div id="download" class="hero-actions">
+          <a href="#" id="ios-download-btn" class="btn btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+            Download for iPhone (iOS)
+          </a>
+          <a href="#" id="android-download-btn" class="btn btn-ink">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.37.6 1.23 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8z"/></svg>
+            Android Early Access
+          </a>
+        </div>
 
-      <h1>The world is your<br/><em>gallery.</em></h1>
+        <div class="hero-note">
+          <span class="handwritten" style="font-size:1.3rem; color: var(--crimson);">↳ Free for artists &amp; hunters</span>
+          <span class="mono" style="font-size:0.74rem;">iOS TestFlight Live · App Store &amp; Play Launching</span>
+        </div>
+      </div>
 
-      <p class="hero-desc">
-        Find hidden art in your own back yard.  Hide art for others to find.  Buy and sell captivating works.  Adventure and expression intersects.
+      <div>
+        <figure class="print-frame">
+          <div class="print-art-wrap">
+            <img src="/logo.png" alt="Guerrilla Gallery original hand-inked gorilla wearing a beret holding a paintbrush" />
+          </div>
+          <figcaption class="print-caption">
+            <span class="handwritten">"Art belongs outside the velvet rope."</span>
+            <span class="mono">48.7519° N · 122.4787° W</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </header>
+
+  <!-- HOW IT WORKS -->
+  <section id="how-it-works" class="section">
+    <div class="container">
+      <div class="eyebrow">How the Movement Works</div>
+      <h2 class="section-title">From Studio to Street in Four Steps.</h2>
+      <p class="lead">
+        Built around real-world art drops, transparent GPS coordinates, and direct artist-to-collector connection — no algorithms hiding your work.
       </p>
 
-      <div class="waitlist">
-        <div class="waitlist-label">Join the waitlist</div>
-        <div class="waitlist-row">
-          <input type="email" placeholder="your@email.com" aria-label="Email address"/>
-          <button type="button">Notify Me</button>
-        </div>
-        <div class="waitlist-sub">No spam. First access when we launch.</div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-num">01</div>
+          <h3>Hide Art &amp; Lock Exact GPS</h3>
+          <p>
+            Photograph your piece, write a hidden-spot clue, and drop a pin locked to your exact live GPS coordinates (preventing ghost art) — or switch to offline pin mode for low-service areas.
+          </p>
+        </article>
+        <article class="card">
+          <div class="card-num">02</div>
+          <h3>Pursue With the 16-Bit Gorilla</h3>
+          <p>
+            Hunters tap any pin on the map to read your clue, set a walking path, and follow their animated red-beret gorilla across the neighborhood straight to the artwork.
+          </p>
+        </article>
+        <article class="card">
+          <div class="card-num">03</div>
+          <h3>Scan, Collect &amp; Support Artists</h3>
+          <p>
+            Scan the piece with AI camera recognition or its QR tag to claim it into your Found collection, message the artist directly, order prints via Stripe, or visit removed spots to unlock Ghost Archives.
+          </p>
+        </article>
       </div>
-
-      <div class="badges">
-        <div class="badge">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--white)">
-            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
-          </svg>
-          <div>
-            <span class="badge-coming">Coming Soon</span>
-            App Store
-          </div>
-        </div>
-        <div class="badge">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--white)">
-            <path d="M3 20.5v-17c0-.83 1-.83 1.5-.5l14 8.5-14 8.5C3 20.83 3 20.5 3 20.5zm1.5-2.18L15.01 12 4.5 5.68v12.64z"/>
-          </svg>
-          <div>
-            <span class="badge-coming">Coming Soon</span>
-            Google Play
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="hero-right">
-      <div class="art-canvas">
-        <svg viewBox="0 0 600 700" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <radialGradient id="glow1" cx="50%" cy="40%" r="50%">
-              <stop offset="0%" stop-color="#f0865a" stop-opacity="0.25"/>
-              <stop offset="100%" stop-color="#0f0e0d" stop-opacity="0"/>
-            </radialGradient>
-            <radialGradient id="glow2" cx="70%" cy="70%" r="40%">
-              <stop offset="0%" stop-color="#e8603a" stop-opacity="0.12"/>
-              <stop offset="100%" stop-color="#0f0e0d" stop-opacity="0"/>
-            </radialGradient>
-            <clipPath id="cp1">
-              <rect width="600" height="700"/>
-            </clipPath>
-          </defs>
-          <g clip-path="url(#cp1)">
-            <rect width="600" height="700" fill="#0f0e0d"/>
-            <ellipse cx="280" cy="280" rx="240" ry="220" fill="url(#glow1)"/>
-            <ellipse cx="420" cy="500" rx="180" ry="160" fill="url(#glow2)"/>
-            <g stroke="#f0865a" stroke-width="0.4" opacity="0.08">
-              <line x1="0" y1="100" x2="600" y2="100"/>
-              <line x1="0" y1="200" x2="600" y2="200"/>
-              <line x1="0" y1="300" x2="600" y2="300"/>
-              <line x1="0" y1="400" x2="600" y2="400"/>
-              <line x1="0" y1="500" x2="600" y2="500"/>
-              <line x1="0" y1="600" x2="600" y2="600"/>
-              <line x1="100" y1="0" x2="100" y2="700"/>
-              <line x1="200" y1="0" x2="200" y2="700"/>
-              <line x1="300" y1="0" x2="300" y2="700"/>
-              <line x1="400" y1="0" x2="400" y2="700"/>
-              <line x1="500" y1="0" x2="500" y2="700"/>
-            </g>
-            <g style="animation: float 8s ease-in-out infinite;">
-              <rect x="140" y="140" width="280" height="340" rx="2"
-                    fill="none" stroke="#f0865a" stroke-width="1.5" opacity="0.6"/>
-              <rect x="152" y="152" width="256" height="316" rx="1"
-                    fill="rgba(240,134,90,0.04)" stroke="#f0865a" stroke-width="0.5" opacity="0.3"/>
-              <ellipse cx="270" cy="285" rx="85" ry="110"
-                       fill="none" stroke="#f0865a" stroke-width="1.2" opacity="0.5"
-                       transform="rotate(-15, 270, 285)"/>
-              <ellipse cx="285" cy="310" rx="60" ry="90"
-                       fill="rgba(240,134,90,0.08)" stroke="#e8603a" stroke-width="0.8" opacity="0.6"
-                       transform="rotate(8, 285, 310)"/>
-              <polygon points="240,180 320,180 360,260 200,260"
-                       fill="none" stroke="#f0865a" stroke-width="0.8" opacity="0.35"/>
-              <circle cx="270" cy="380" r="45"
-                      fill="none" stroke="#f0865a" stroke-width="1" opacity="0.4"/>
-              <circle cx="270" cy="380" r="28"
-                      fill="rgba(240,134,90,0.12)" stroke="#f0865a" stroke-width="0.5" opacity="0.5"/>
-              <g transform="translate(258, 356)">
-                <circle cx="12" cy="10" r="6" fill="none" stroke="#f0865a" stroke-width="1.5" opacity="0.9"/>
-                <circle cx="12" cy="10" r="2.5" fill="#f0865a" opacity="0.9"/>
-                <line x1="12" y1="16" x2="12" y2="24" stroke="#f0865a" stroke-width="1.5" opacity="0.9" stroke-linecap="round"/>
-              </g>
-              <circle cx="185" cy="195" r="2.5" fill="#f0865a" opacity="0.7" style="animation: pulse 3s 0s infinite;"/>
-              <circle cx="350" cy="215" r="2" fill="#f0865a" opacity="0.5" style="animation: pulse 3s 0.8s infinite;"/>
-              <circle cx="195" cy="420" r="3" fill="#f0865a" opacity="0.6" style="animation: pulse 3s 1.6s infinite;"/>
-              <circle cx="355" cy="390" r="2" fill="#e8603a" opacity="0.5" style="animation: pulse 3s 2.4s infinite;"/>
-              <circle cx="230" cy="455" r="1.5" fill="#f0865a" opacity="0.4" style="animation: pulse 3s 0.4s infinite;"/>
-            </g>
-            <g style="transform-origin: 300px 350px; animation: rotateSlow 40s linear infinite;">
-              <ellipse cx="300" cy="350" rx="190" ry="60"
-                       fill="none" stroke="#f0865a" stroke-width="0.5" opacity="0.12"
-                       transform="rotate(-30, 300, 350)"/>
-            </g>
-            <g stroke="#f0865a" stroke-width="1" opacity="0.5">
-              <path d="M60 60 L60 80 M60 60 L80 60"/>
-              <path d="M540 60 L540 80 M540 60 L520 60"/>
-              <path d="M60 640 L60 620 M60 640 L80 640"/>
-              <path d="M540 640 L540 620 M540 640 L520 640"/>
-            </g>
-            <g opacity="0.4" style="animation: float 11s 2s ease-in-out infinite;">
-              <rect x="420" y="160" width="80" height="65" rx="1"
-                    fill="rgba(240,134,90,0.05)" stroke="#f0865a" stroke-width="0.8"/>
-              <line x1="420" y1="185" x2="500" y2="185" stroke="#f0865a" stroke-width="0.4" opacity="0.5"/>
-              <circle cx="456" cy="205" r="12" fill="none" stroke="#f0865a" stroke-width="0.6"/>
-            </g>
-            <g opacity="0.3" style="animation: float 9s 4s ease-in-out infinite;">
-              <rect x="80" y="480" width="65" height="80" rx="1"
-                    fill="rgba(240,134,90,0.04)" stroke="#f0865a" stroke-width="0.7"/>
-              <line x1="80" y1="520" x2="145" y2="520" stroke="#f0865a" stroke-width="0.4" opacity="0.4"/>
-            </g>
-            <g opacity="0.25" style="animation: float 13s 1s ease-in-out infinite;">
-              <rect x="440" y="500" width="55" height="70" rx="1"
-                    fill="rgba(240,134,90,0.03)" stroke="#f0865a" stroke-width="0.6"/>
-            </g>
-            <text x="60" y="350" font-family="monospace" font-size="9"
-                  fill="#f0865a" opacity="0.2" letter-spacing="2">47.6062° N</text>
-            <text x="60" y="363" font-family="monospace" font-size="9"
-                  fill="#f0865a" opacity="0.2" letter-spacing="2">122.3321° W</text>
-            <text x="430" y="130" font-family="monospace" font-size="9"
-                  fill="#f0865a" opacity="0.15" letter-spacing="2">ART_HIDDEN</text>
-          </g>
-        </svg>
-      </div>
-    </div>
-
-    <div class="scroll-hint">
-      <div class="scroll-line"></div>
-      Scroll
     </div>
   </section>
 
-  <footer>
-    <div>© 2026 OCP Holdings LLC. All rights reserved.</div>
-    <div class="footer-links">
-      <a href="/privacy-policy.html">Privacy Policy</a>
-      <a href="mailto:admin@guerrillagallery.art">Contact</a>
+  <!-- MAP PIN SYSTEM -->
+  <section id="map-pins" class="section section-warm">
+    <div class="container">
+      <div class="eyebrow">The Living Map</div>
+      <h2 class="section-title">Every Pin Tells a Story.</h2>
+      <p class="lead">
+        Whether a piece was dropped five minutes ago or painted over last summer, the map keeps the street art history of your city alive.
+      </p>
+
+      <div class="pin-grid">
+        <div class="pin-card">
+          <span class="pin-dot" style="background: var(--sage);"></span>
+          <h4>Green — Your Art</h4>
+          <p>Pieces you created, placed, and pinned with live GPS coordinates and hidden clues.</p>
+        </div>
+        <div class="pin-card">
+          <span class="pin-dot" style="background: var(--crimson);"></span>
+          <h4>Red — Undiscovered</h4>
+          <p>Active real-world art nearby waiting to be hunted down and scanned.</p>
+        </div>
+        <div class="pin-card">
+          <span class="pin-dot" style="background: var(--violet);"></span>
+          <h4>Purple — Discovered</h4>
+          <p>Artworks you tracked down in person and permanently saved to your collection.</p>
+        </div>
+        <div class="pin-card">
+          <span class="pin-dot" style="background: var(--flame); color: #fff;">🔥</span>
+          <h4>Flame Aura — Trending</h4>
+          <p>Pins drawing major foot traffic, likes, scans, and community buzz right now.</p>
+        </div>
+        <div class="pin-card">
+          <span class="pin-dot" style="background: #1c1e22;"></span>
+          <h4>Black — Ghost Archive</h4>
+          <p>Claimed or removed pieces. Walk within 50m of the original spot to reveal what once lived there.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RANK LADDER -->
+  <section id="ranks" class="section section-ink">
+    <div class="container">
+      <div class="eyebrow" style="color: #f38b6b;">Local · Regional · Global Leaderboards</div>
+      <h2 class="section-title" style="color: var(--paper);">Climb From Insurgent to Icon.</h2>
+      <p class="lead muted">
+        Compete in your own city, represent your region (Pacific Northwest, Midwest, East Coast, Europe, and beyond), and climb the Global Leaderboard. Every drop, discovery, and community thread earns XP and unlocks real creator tools.
+      </p>
+
+      <div class="rank-grid">
+        <div class="rank-card">
+          <span class="rank-badge" style="color: #b7afa5;">TIER 1 · 0 XP</span>
+          <h4>Insurgent</h4>
+          <p>Drop artwork pins with clues, hunt hidden art on the map, and join Local, Regional &amp; Global forums.</p>
+        </div>
+        <div class="rank-card">
+          <span class="rank-badge" style="color: #4ade80;">TIER 2 · 250 XP</span>
+          <h4>Scout</h4>
+          <p>Verified Scout badge on pins &amp; threads, priority Local City visibility, and custom artist social links.</p>
+        </div>
+        <div class="rank-card">
+          <span class="rank-badge" style="color: #38bdf8;">TIER 3 · 750 XP</span>
+          <h4>Comrade</h4>
+          <p>Sell originals &amp; prints with boosted local discovery, receive direct commission requests, and boost drops.</p>
+        </div>
+        <div class="rank-card">
+          <span class="rank-badge" style="color: #c084fc;">TIER 4 · 2,000 XP</span>
+          <h4>Vanguard</h4>
+          <p>Unlock Live Streaming for studio sessions &amp; art drops, Regional Artist spotlight, and lower platform fees (6%).</p>
+        </div>
+        <div class="rank-card">
+          <span class="rank-badge" style="color: #fbbf24;">TIER 5 · 4,500 XP</span>
+          <h4>Commandant</h4>
+          <p>Host Multi-Artist Gallery Events, curate Regional Art Trails, and earn Gold Aura pins on the map.</p>
+        </div>
+        <div class="rank-card">
+          <span class="rank-badge" style="color: #f87171;">TIER 6 · 10,000 XP</span>
+          <h4>Icon</h4>
+          <p>Global Featured Gallery &amp; brand drop invitations, lowest 4% marketplace fee, and Hall of Fame crest.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAFETY & LEGAL LIABILITY FRAMEWORK -->
+  <section id="safety" class="section">
+    <div class="container">
+      <div class="eyebrow">Community Standards &amp; Legal Framework</div>
+      <h2 class="section-title">Bold Art. Zero Vandalism. Real Safety.</h2>
+      <p class="lead">
+        Guerrilla Gallery celebrates public creativity — never property damage, illegal defacement, or trespassing. Every artist and hunter agrees to clear real-world safety rules before posting or hunting.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Safe &amp; Legal Placement Pledge</h3>
+          <p>
+            Every upload requires explicit certification that the piece was placed legally in a safe, publicly accessible location — such as Free Art Friday removable drops, authorized walls, chalk, magnets, or participating community venues. Illegal graffiti, property damage, and private-property trespassing are strictly prohibited and subject to immediate removal.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Active Moderation &amp; 24-Hour Takedown</h3>
+          <p>
+            Users can report unsafe locations, abusive posts, or copyright issues directly inside the app or by emailing <a href="mailto:admin@guerrillagallery.art" style="color: var(--crimson); font-weight: 600;">admin@guerrillagallery.art</a>. Property owners and city officials receive expedited takedown review within 24 hours.
+          </p>
+        </div>
+      </div>
+
+      <div style="margin-top: 1.8rem; display: flex; flex-wrap: wrap; gap: 0.9rem;">
+        <a href="/terms.html" class="btn btn-ink btn-sm">Read Full Terms &amp; Liability Framework</a>
+        <a href="/privacy.html" class="btn btn-paper btn-sm">Privacy Policy</a>
+        <a href="/support.html" class="btn btn-paper btn-sm">Support &amp; Takedown Requests</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAITLIST / LAUNCH UPDATES -->
+  <section class="section section-warm">
+    <div class="container" style="max-width: 680px; text-align: center;">
+      <div class="eyebrow" style="justify-content: center;">Join the First Wave</div>
+      <h2 class="section-title">Bring Guerrilla Gallery to Your City.</h2>
+      <p class="lead" style="margin: 0 auto 1.4rem;">
+        Drop your email to receive iOS TestFlight access, Android Beta invites, and alerts when art drops launch in your city.
+      </p>
+      <form id="launch-form" class="form-row" style="max-width: 480px; margin: 0 auto;">
+        <input type="email" id="launch-email" class="form-input" placeholder="you@studio.art" required aria-label="Email address" />
+        <button type="submit" class="btn btn-primary">Count Me In</button>
+      </form>
+      <p id="launch-status" class="mono" style="font-size: 0.78rem; color: var(--sage); margin-top: 0.8rem; min-height: 1.2em;"></p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong class="serif">Guerrilla Gallery</strong> · © 2026 OCP Holdings LLC. All rights reserved.
+      </div>
+      <div class="footer-links">
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms &amp; Legal Liability</a>
+        <a href="/support.html">Support</a>
+        <a href="mailto:admin@guerrillagallery.art">admin@guerrillagallery.art</a>
+      </div>
     </div>
   </footer>
 
+  <!-- DOWNLOAD / BETA MODAL -->
+  <div id="download-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close">×</button>
+      <div class="eyebrow" id="modal-eyebrow">Download</div>
+      <h3 id="modal-title" class="serif" style="font-size: 1.55rem; margin-bottom: 0.6rem;">Get Guerrilla Gallery</h3>
+      <p id="modal-body" style="font-size: 0.94rem; color: var(--ink-soft); margin-bottom: 1.2rem;"></p>
+      <div id="modal-cta-wrap" style="display: flex; flex-wrap: wrap; gap: 0.7rem;"></div>
+    </div>
+  </div>
+
   <script>
-    const nav = document.getElementById('nav');
-    window.addEventListener('scroll', () => {
-      nav.classList.toggle('scrolled', window.scrollY > 40);
+    // Update these two URLs once public App Store & Google Play links are live:
+    const APP_LINKS = {
+      iosPublicUrl: '',      // e.g. 'https://apps.apple.com/app/idYOUR_APP_ID' or public TestFlight URL
+      androidPublicUrl: '',  // e.g. 'https://play.google.com/store/apps/details?id=com.guerrillagallery.app'
+    };
+
+    const modal = document.getElementById('download-modal');
+    const modalEyebrow = document.getElementById('modal-eyebrow');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+    const modalCtaWrap = document.getElementById('modal-cta-wrap');
+
+    function openDownloadModal(platform) {
+      if (platform === 'ios') {
+        if (APP_LINKS.iosPublicUrl) {
+          window.open(APP_LINKS.iosPublicUrl, '_blank', 'noopener');
+          return;
+        }
+        modalEyebrow.textContent = 'iOS · iPhone App';
+        modalTitle.textContent = 'Join iOS TestFlight Beta';
+        modalBody.textContent =
+          'Guerrilla Gallery for iPhone is currently live in Apple TestFlight ahead of public App Store release. Request your TestFlight invite link below and start hunting art today.';
+        modalCtaWrap.innerHTML =
+          '<a class="btn btn-primary btn-sm" href="mailto:admin@guerrillagallery.art?subject=Guerrilla%20Gallery%20iOS%20TestFlight%20Invite&body=Hi%2C%20please%20send%20me%20an%20iOS%20TestFlight%20invite%20for%20Guerrilla%20Gallery!">Request TestFlight Invite</a>' +
+          '<a class="btn btn-paper btn-sm" href="/support.html">Setup Guide</a>';
+      } else {
+        if (APP_LINKS.androidPublicUrl) {
+          window.open(APP_LINKS.androidPublicUrl, '_blank', 'noopener');
+          return;
+        }
+        modalEyebrow.textContent = 'Android · Google Play';
+        modalTitle.textContent = 'Join Android Early Access';
+        modalBody.textContent =
+          'Our Google Play release is entering closed beta testing. Drop your Gmail address to join the founding Android tester group and unlock early Scout perks.';
+        modalCtaWrap.innerHTML =
+          '<a class="btn btn-ink btn-sm" href="mailto:admin@guerrillagallery.art?subject=Guerrilla%20Gallery%20Android%20Beta%20Tester&body=Hi%2C%20add%20my%20Google%20Play%20email%20to%20the%20Android%20beta%20group!">Join Android Beta</a>' +
+          '<a class="btn btn-paper btn-sm" href="/support.html">Learn More</a>';
+      }
+      modal.classList.add('open');
+    }
+
+    document.getElementById('ios-download-btn').addEventListener('click', (e) => {
+      e.preventDefault();
+      openDownloadModal('ios');
+    });
+    document.getElementById('android-download-btn').addEventListener('click', (e) => {
+      e.preventDefault();
+      openDownloadModal('android');
+    });
+    document.getElementById('modal-close').addEventListener('click', () => {
+      modal.classList.remove('open');
+    });
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
     });
 
-    const btn = document.querySelector('.waitlist-row button');
-    const input = document.querySelector('.waitlist-row input');
-    btn.addEventListener('click', () => {
-      const email = input.value.trim();
-      if (!email || !email.includes('@')) {
-        input.style.borderColor = '#e8603a';
-        input.focus();
-        return;
-      }
-      input.style.borderColor = '';
-      btn.textContent = '✓ You\'re in';
-      btn.style.background = '#4a9e6b';
-      input.disabled = true;
-      btn.disabled = true;
-    });
-    input.addEventListener('keydown', e => {
-      if (e.key === 'Enter') btn.click();
+    const launchForm = document.getElementById('launch-form');
+    const launchEmail = document.getElementById('launch-email');
+    const launchStatus = document.getElementById('launch-status');
+    launchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = launchEmail.value.trim();
+      if (!email || !email.includes('@')) return;
+      launchStatus.textContent = '✓ You\'re on the list! We\'ll notify ' + email + ' as drops go live.';
+      launchEmail.value = '';
     });
   </script>
 </body>

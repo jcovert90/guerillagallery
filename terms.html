@@ -2,231 +2,118 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Terms of Service — Guerrilla Gallery</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Archivo:wght@300;400;500&display=swap" rel="stylesheet"/>
-  <style>
-    :root {
-      --bg:     #0f0e0d;
-      --bg2:    #171613;
-      --accent: #f0865a;
-      --white:  #f5f0eb;
-      --muted:  #7a7168;
-      --border: rgba(240,134,90,0.18);
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg);
-      color: var(--white);
-      font-family: 'Archivo', sans-serif;
-      font-weight: 300;
-      min-height: 100vh;
-    }
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-      opacity: 0.03;
-      pointer-events: none;
-      z-index: 999;
-    }
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1.5rem 3rem;
-      border-bottom: 1px solid var(--border);
-      background: rgba(15,14,13,0.92);
-      backdrop-filter: blur(12px);
-    }
-    .nav-logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.1rem;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      text-transform: uppercase;
-      text-decoration: none;
-    }
-    .nav-tag {
-      font-size: 0.7rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .content {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 5rem 2rem 6rem;
-    }
-    .eyebrow {
-      font-size: 0.7rem;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1rem;
-    }
-    h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2rem, 5vw, 3.2rem);
-      font-weight: 700;
-      line-height: 1.15;
-      margin-bottom: 0.5rem;
-    }
-    .updated {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 3rem;
-      padding-bottom: 2rem;
-      border-bottom: 1px solid var(--border);
-    }
-    h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: var(--accent);
-      margin: 2.5rem 0 0.8rem;
-    }
-    h3 {
-      font-size: 1rem;
-      font-weight: 500;
-      color: var(--white);
-      margin: 1.5rem 0 0.5rem;
-    }
-    p {
-      font-size: 0.95rem;
-      line-height: 1.8;
-      color: rgba(245,240,235,0.82);
-      margin-bottom: 1rem;
-    }
-    ul {
-      margin: 0.5rem 0 1rem 1.5rem;
-    }
-    li {
-      font-size: 0.95rem;
-      line-height: 1.8;
-      color: rgba(245,240,235,0.82);
-      margin-bottom: 0.3rem;
-    }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .caps {
-      font-size: 0.85rem;
-      color: rgba(245,240,235,0.6);
-      line-height: 1.7;
-      margin-bottom: 1rem;
-    }
-    .footer-links {
-      margin-top: 4rem;
-      padding-top: 2rem;
-      border-top: 1px solid var(--border);
-      display: flex;
-      gap: 2rem;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-    .footer-links a { color: var(--muted); }
-    .footer-links a:hover { color: var(--accent); }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Service &amp; Legal Liability Framework — Guerrilla Gallery</title>
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <nav>
-    <a class="nav-logo" href="/">Guerrilla Gallery</a>
-    <span class="nav-tag">Art Unleashed</span>
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="/" class="brand-lockup">
+        <img src="/logo.png" alt="Guerrilla Gallery logo" class="brand-mark" />
+        <div>
+          <span class="brand-title">Guerrilla Gallery</span>
+          <span class="brand-sub">Terms &amp; Liability</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/terms.html" class="active">Terms &amp; Legal</a></li>
+        <li><a href="/privacy.html">Privacy</a></li>
+        <li><a href="/support.html">Support</a></li>
+      </ul>
+    </div>
   </nav>
 
-  <div class="content">
-    <p class="eyebrow">Legal</p>
-    <h1>Terms of Service</h1>
-    <p class="updated">Effective Date: March 18, 2026 &nbsp;·&nbsp; Last Updated: March 18, 2026</p>
+  <main class="prose-wrap">
+    <article class="prose-card">
+      <div class="eyebrow">Legal &amp; Safety Framework</div>
+      <h1>Terms of Service &amp; Legal Liability</h1>
+      <div class="prose-meta">Effective Date: December 15, 2026 · Operator: OCP Holdings LLC · Contact: admin@guerrillagallery.art</div>
 
-    <h2>1. Acceptance of Terms</h2>
-    <p>By downloading, accessing, or using Guerrilla Gallery (the "Service"), you agree to be bound by these Terms of Service. If you do not agree, do not use the Service. We reserve the right to update these Terms at any time — continued use constitutes acceptance.</p>
+      <div class="callout">
+        <strong>Strict Safe &amp; Legal Art Policy:</strong> Guerrilla Gallery is a platform for legal, safe public art discovery and independent artist support. We strictly prohibit illegal graffiti, vandalism, defacement of public or private property, littering, trespassing, or placing artwork in any dangerous location.
+      </div>
 
-    <h2>2. What Guerrilla Gallery Is</h2>
-    <p>Guerrilla Gallery is a street art discovery and sharing platform. You can create and upload artwork, place it at hidden physical locations and geotag it on a map, discover art placed by others, scan QR codes at real-world art installations, buy and sell artwork, and connect with artists and art enthusiasts in your community.</p>
+      <h2>1. Acceptance of Terms</h2>
+      <p>
+        By accessing or using the Guerrilla Gallery mobile applications, website (<code>guerrillagallery.art</code>), or related services (collectively, the "Service") operated by <strong>OCP Holdings LLC</strong> ("Guerrilla Gallery," "we," "us," or "our"), you agree to be bound by these Terms of Service and our <a href="/privacy.html">Privacy Policy</a>. You must be at least 13 years old (or the minimum legal age in your jurisdiction) to use the Service, and at least 18 years old to buy or sell artwork.
+      </p>
 
-    <h2>3. Eligibility</h2>
-    <p>You must be at least 13 years old to use the Service. By using it, you confirm you meet this requirement. Users under 18 confirm that a parent or guardian has reviewed and agreed to these Terms on their behalf.</p>
+      <h2>2. Safe &amp; Legal Artwork Placement Certification</h2>
+      <p>
+        Every artist or user who uploads a physical artwork location to Guerrilla Gallery represents, warrants, and certifies that:
+      </p>
+      <ul>
+        <li><strong>Legal Placement Only:</strong> The artwork is either a removable, non-destructive drop (such as a Free Art Friday piece, magnet, or freestanding canvas placed legally), or is installed on a legal mural wall, participating business, or private property with the express permission of the property owner.</li>
+        <li><strong>No Vandalism or Property Damage:</strong> You will never use the Service to promote, coordinate, or document illegal graffiti, etching, paint damage, or defacement of public infrastructure, transit systems, historic landmarks, or private property.</li>
+        <li><strong>Publicly Accessible &amp; Safe Locations Only:</strong> You will never pin locations that require trespassing, climbing, crossing active roadways or railway tracks, entering abandoned structures, or exposing art hunters to physical danger.</li>
+        <li><strong>Sole Artist Responsibility:</strong> Artists are solely and exclusively responsible for complying with all local, municipal, state, and national laws and ordinances governing public art and property. OCP Holdings LLC does not endorse, direct, or supervise physical placement of user-submitted art.</li>
+      </ul>
 
-    <h2>4. User Accounts</h2>
-    <h3>Registration</h3>
-    <p>Creating an account requires a valid email address and password. You are responsible for maintaining the confidentiality of your credentials and for all activity under your account.</p>
-    <h3>Account Deletion</h3>
-    <p>You may delete your account at any time from within the app (Settings → Delete Account). Upon deletion, your account and associated data will be permanently removed within 30 days.</p>
+      <h2>3. Assumption of Risk &amp; Real-World Navigation Disclaimer</h2>
+      <p>
+        Guerrilla Gallery provides map pins, user-submitted clues, walking path visualizations, and Ghost Archive locations for informational and entertainment purposes only. When exploring the physical world using the Service:
+      </p>
+      <ul>
+        <li>You voluntarily assume all risks associated with walking, traveling, weather, terrain, traffic, and interacting with the public environment.</li>
+        <li>You must always stay aware of your surroundings, obey all traffic laws, respect private property boundaries, and never stare at your device while crossing streets or operating a vehicle.</li>
+        <li>Map routes and GPS coordinates may be approximate or outdated. Never enter any area that appears unsafe, closed, or restricted — even if a map pin or path points there.</li>
+      </ul>
 
-    <h2>5. User Content</h2>
-    <h3>Ownership</h3>
-    <p>You retain ownership of artwork, images, text, and other content you upload ("User Content"). By uploading, you grant Guerrilla Gallery a non-exclusive, worldwide, royalty-free license to display, reproduce, and distribute your content within the Service.</p>
-    <h3>Content Standards</h3>
-    <p>You agree NOT to upload or share content that:</p>
-    <ul>
-      <li>Infringes any third party's intellectual property rights</li>
-      <li>Is obscene, defamatory, harassing, threatening, or abusive</li>
-      <li>Contains nudity, graphic violence, or sexually explicit material</li>
-      <li>Promotes illegal activities</li>
-      <li>Is spam or unauthorized commercial solicitation</li>
-      <li>Violates any applicable law or regulation</li>
-    </ul>
-    <h3>Moderation</h3>
-    <p>We reserve the right to remove any User Content that violates these Terms at our sole discretion. To report content, use the in-app report feature or contact <a href="mailto:admin@guerrillagallery.art">admin@guerrillagallery.art</a>.</p>
+      <h2>4. Claimable Drops &amp; Ghost Archives</h2>
+      <p>
+        Artists may designate a drop as either a <em>Public Display</em> or a <em>Claimable Drop</em>. Claimable Drops are available on a first-come, first-served basis; once claimed, the pin converts to a <em>Ghost Archive</em> (Black pin). Guerrilla Gallery does not guarantee that any physical artwork remains at a pinned location at any given time.
+      </p>
 
-    <h2>6. Physical Art Placement</h2>
-    <p>When placing physical artwork or QR codes in real-world locations, you agree to:</p>
-    <ul>
-      <li>Only place art on property you own or have explicit permission to use</li>
-      <li>Comply with all local laws, regulations, and ordinances</li>
-      <li>Not deface, damage, or permanently alter any property</li>
-      <li>Not place art in locations that create safety hazards</li>
-      <li>Remove your art if requested by property owners or authorities</li>
-    </ul>
-    <p>Guerrilla Gallery is not responsible for any damage, fines, or legal consequences arising from the physical placement of art or QR codes.</p>
+      <h2>5. Zero-Tolerance User-Generated Content (UGC) &amp; 24-Hour Takedown Policy</h2>
+      <p>
+        We maintain zero tolerance for objectionable, abusive, hateful, explicit, fraudulent, or illegal content across artwork uploads, community forums, comments, and direct messages.
+      </p>
+      <ul>
+        <li><strong>In-App Reporting &amp; Blocking:</strong> Users can report content or block any other user directly inside the app.</li>
+        <li><strong>Property Owner &amp; Municipal Takedowns:</strong> Any property owner, business, or municipal authority who wants a pin removed from their property may email <a href="mailto:admin@guerrillagallery.art">admin@guerrillagallery.art</a> with the artwork title or approximate address. Verified removal requests are honored within <strong>24 hours</strong>.</li>
+        <li><strong>Enforcement:</strong> We reserve the right to remove any pin, post, or account immediately without notice if it violates these Terms or poses a safety or legal risk.</li>
+      </ul>
 
-    <h2>7. Buying and Selling Artwork</h2>
-    <p>Guerrilla Gallery may facilitate transactions between buyers and sellers. We are not a party to any transaction. Buyers and sellers are solely responsible for listing accuracy, order fulfillment, and dispute resolution. You may not sell stolen, counterfeit, or infringing items.</p>
+      <h2>6. Marketplace, Physical Art Sales &amp; Payments</h2>
+      <p>
+        Guerrilla Gallery enables independent artists to sell physical original artworks and physical art prints. All card payments are processed securely by <strong>Stripe</strong>; Guerrilla Gallery does not store full payment card numbers or raw bank account credentials.
+      </p>
+      <ul>
+        <li><strong>Platform Fees:</strong> Guerrilla Gallery deducts a transparent platform fee (4%–8% depending on artist rank) plus applicable payment processing fees on completed sales.</li>
+        <li><strong>Independent Sellers &amp; Taxes:</strong> Artists are independent sellers—not employees or agents of OCP Holdings LLC—and are solely responsible for order fulfillment (where self-shipped), product accuracy, and reporting/paying all applicable income or sales taxes.</li>
+        <li><strong>Intellectual Property:</strong> Artists retain 100% copyright ownership of their artwork. By uploading to Guerrilla Gallery, you grant OCP Holdings LLC a non-exclusive, worldwide, royalty-free license to display, host, and promote your artwork within the Service and promotional channels (with artist attribution).</li>
+      </ul>
 
-    <h2>8. Prohibited Conduct</h2>
-    <p>You agree not to:</p>
-    <ul>
-      <li>Use the Service for any unlawful purpose</li>
-      <li>Attempt to gain unauthorized access to the Service or other accounts</li>
-      <li>Reverse engineer, decompile, or disassemble any part of the Service</li>
-      <li>Use automated bots or scrapers to access the Service</li>
-      <li>Impersonate any person or entity</li>
-      <li>Collect personal data of other users without their consent</li>
-      <li>Interfere with the proper functioning of the Service</li>
-    </ul>
+      <h2>7. Disclaimer of Warranties &amp; Limitation of Liability</h2>
+      <p>
+        THE SERVICE IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED. TO THE MAXIMUM EXTENT PERMITTED BY LAW, <strong>OCP HOLDINGS LLC</strong>, ITS MEMBERS, OFFICERS, EMPLOYEES, AND PARTNERS SHALL NOT BE LIABLE FOR ANY PERSONAL INJURY, PROPERTY DAMAGE, ARREST, FINE, TRESPASSING CLAIM, LOST ARTWORK, OR INDIRECT, INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES ARISING OUT OF OR RELATED TO YOUR USE OF THE SERVICE OR PHYSICAL PARTICIPATION IN ART HUNTS OR DROPS. IN NO EVENT SHALL OUR AGGREGATE LIABILITY EXCEED THE GREATER OF ONE HUNDRED DOLLARS ($100 USD) OR THE PLATFORM FEES YOU PAID US IN THE PRECEDING TWELVE (12) MONTHS.
+      </p>
 
-    <h2>9. Intellectual Property</h2>
-    <p>The Guerrilla Gallery name, logo, app design, and all content not created by users are our property and are protected by intellectual property laws. You may not reproduce, distribute, or create derivative works without our express written permission.</p>
+      <h2>8. Indemnification</h2>
+      <p>
+        You agree to defend, indemnify, and hold harmless <strong>OCP Holdings LLC</strong> and its affiliates from and against any claims, damages, fines, legal fees, or liabilities arising from: (a) your physical placement of any artwork or object in violation of law or third-party property rights, (b) your user-generated content or copyright infringement, or (c) your violation of these Terms.
+      </p>
 
-    <h2>10. Disclaimers</h2>
-    <p class="caps">THE SERVICE IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND. WE DO NOT WARRANT THAT THE SERVICE WILL BE UNINTERRUPTED, ERROR-FREE, OR FREE OF HARMFUL COMPONENTS. WE ARE NOT RESPONSIBLE FOR THE ACCURACY OF USER CONTENT, THE CONDUCT OF ANY USER, OR ANY PHYSICAL DAMAGE OR LEGAL CONSEQUENCES ARISING FROM ART PLACEMENT.</p>
+      <h2>9. Account Deletion &amp; Governing Law</h2>
+      <p>
+        You may permanently delete your account and associated personal data at any time directly inside the app under <em>Settings → Delete Account</em>. These Terms are governed by the laws of the State of Washington, United States, without regard to conflict-of-law principles.
+      </p>
+    </article>
+  </main>
 
-    <h2>11. Limitation of Liability</h2>
-    <p class="caps">TO THE FULLEST EXTENT PERMITTED BY LAW, GUERRILLA GALLERY SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES. OUR TOTAL LIABILITY SHALL NOT EXCEED THE GREATER OF $100 USD OR THE AMOUNT YOU PAID US IN THE PRIOR 12 MONTHS.</p>
-
-    <h2>12. Indemnification</h2>
-    <p>You agree to indemnify and hold harmless Guerrilla Gallery and its team from any claims, damages, or expenses arising from your use of the Service, your User Content, your violation of these Terms, or your physical placement of artwork or QR codes.</p>
-
-    <h2>13. Termination</h2>
-    <p>We reserve the right to suspend or terminate your account at any time for violations of these Terms or for any other reason. Upon termination, your right to use the Service ceases immediately.</p>
-
-    <h2>14. Governing Law</h2>
-    <p>These Terms are governed by the laws of the State of California, United States. Disputes shall be resolved in the courts located in California.</p>
-
-    <h2>15. Contact</h2>
-    <p>
-      <strong>Email:</strong> <a href="mailto:admin@guerrillagallery.art">admin@guerrillagallery.art</a><br>
-      <strong>Website:</strong> <a href="https://guerrillagallery.art">guerrillagallery.art</a>
-    </p>
-
-    <div class="footer-links">
-      <a href="/">← Back to Home</a>
-      <a href="/privacy">Privacy Policy</a>
-      <a href="mailto:admin@guerrillagallery.art">Contact</a>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>© 2026 OCP Holdings LLC. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/support.html">Support</a>
+        <a href="mailto:admin@guerrillagallery.art">admin@guerrillagallery.art</a>
+      </div>
     </div>
-  </div>
+  </footer>
 </body>
 </html>
